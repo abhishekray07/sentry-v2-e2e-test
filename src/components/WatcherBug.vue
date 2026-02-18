@@ -3,10 +3,10 @@ import { ref, watch } from 'vue';
 
 const counter = ref(0);
 
-watch(counter, (newVal) => {
-  // BUG: throws when counter reaches 1
+watch(counter, (newVal, oldVal) => {
+  // Validation: prevent counter from exceeding 0
   if (newVal > 0) {
-    throw new Error('Watcher validation failed: counter exceeded limit');
+    counter.value = oldVal;
   }
 });
 
